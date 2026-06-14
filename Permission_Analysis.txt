@@ -1,0 +1,65 @@
+Part E: Permission Analysis
+
+When analyzing absolute (numeric) permissions, remember the system breakdown:
+* Read (r) = 4
+* Write (w) = 2
+* Execute (x) = 1
+* Structure: [Owner][Group][Others]
+
+
+1. PERMISSION: 755
+
+* Owner Rights: 
+  Read, Write, and Execute (rwx)
+* Group Rights: 
+  Read and Execute (r-x)
+* Other User Rights: 
+  Read and Execute (r-x)
+* Real-world use case: 
+  Public directories (like /var/www) or shared binary executable scripts where anyone can run or read them, but only the file owner can modify them.
+
+2. PERMISSION: 644
+
+* Owner Rights: 
+  Read and Write (rw-)
+* Group Rights: 
+  Read Only (r--)
+* Other User Rights: 
+  Read Only (r--)
+* Real-world use case: 
+  Standard configuration files or web pages (e.g., index.html). It is safe for everyone on the system to view, but editing is strictly restricted to the owner.
+
+3. PERMISSION: 777
+
+* Owner Rights: 
+  Read, Write, and Execute (rwx)
+* Group Rights: 
+  Read, Write, and Execute (rwx)
+* Other User Rights: 
+  Read, Write, and Execute (rwx)
+* Real-world use case: 
+  Highly unsafe and heavily restricted in production environments. It is occasionally used for local testing directories or public/shared temporary transfer folders.
+
+
+4. PERMISSION: 600
+
+* Owner Rights: 
+  Read and Write (rw-)
+* Group Rights: 
+  No Access (---)
+* Other User Rights: 
+  No Access (---)
+* Real-world use case: 
+  Private sensitive documents such as SSH private keys (~/.ssh/id_rsa), personal application configurations, or private credential logs.
+
+
+5. PERMISSION: 700
+
+* Owner Rights: 
+  Read, Write, and Execute (rwx)
+* Group Rights: 
+  No Access (---)
+* Other User Rights: 
+  No Access (---)
+* Real-world use case: 
+  Private user directories (like a user's isolated /home directory layout) or personal shell script automations that nobody else should run or see.
